@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-sidenav-color="dark" data-topbar-color="light" data-sidenav-size="default" data-layout-width="fluid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leads | Fivera — Admin Dashboard Template</title>
+    <meta name="description" content="Fivera admin dashboard template — Leads page." />
+    <meta name="author" content="Fivera Studio" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/icons.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+<aside id="app-sidenav" class="app-sidenav" aria-label="Main navigation">
+        <div class="sidebar-head">
+          <a href="../../index.html" class="brand-link flex min-w-0 items-center gap-2.5" aria-label="Fivera home">
+            <svg class="h-7 w-7 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="fv-logo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8b7bf5" />
+                  <stop offset="1" stop-color="#236dc9" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="9" fill="url(#fv-logo)" />
+              <path d="M11 8.5h10.6v3.4h-7v2.8h5.7v3.4h-5.7v5.5H11V8.5z" fill="#fff" />
+            </svg>
+            <span class="brand-name truncate text-[21px] font-extrabold tracking-tight text-nav-active">Fivera</span>
+          </a>
+          <button type="button" id="sidenav-collapse" class="fv-nav-circle ml-auto hidden lg:inline-flex" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <i class="ti ti-chevron-left"></i>
+          </button>
+          <button type="button" id="sidenav-close" class="fv-nav-circle ml-auto lg:hidden" aria-label="Close sidebar" title="Close sidebar">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+
+        <div class="sidebar-user mx-3 mb-1 mt-1">
+          <span class="fv-avatar h-9 w-9 text-[12px]">AM</span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[13px] font-bold text-nav-active">Alex Morgan</p>
+            <p class="truncate text-[11px] text-nav">Art Director</p>
+          </div>
+          <i class="ti ti-chevron-down text-[14px] text-nav"></i>
+        </div>
+
+        <div class="sidebar-scroll fv-scroll flex-1 overflow-y-auto px-3 pb-4">
+          <nav aria-label="Sidebar menu">
+            <p class="fv-menu-section">Overview</p>
+            <ul class="space-y-0.5">
+              <li class="fv-menu-group is-expanded">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="true">
+          <i class="ti ti-gauge menu-icon"></i>
+          <span class="menu-text flex-1">Dashboards</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../index.html" class="fv-menu-link"><span class="menu-text">Commerce</span></a></li>
+            <li><a href="../../dashboards/analytics.html" class="fv-menu-link"><span class="menu-text">Analytics</span></a></li>
+            <li><a href="../../dashboards/finance.html" class="fv-menu-link"><span class="menu-text">Finance</span></a></li>
+            <li><a href="../../dashboards/crm.html" class="fv-menu-link"><span class="menu-text">CRM</span></a></li>
+            <li><a href="../../dashboards/projects.html" class="fv-menu-link"><span class="menu-text">Projects</span></a></li>
+          </ul>
+        </div>
+      </li>
+            </ul>
+
+            <p class="fv-menu-section">Workspace</p>
+            <ul class="space-y-0.5">
+              <li class="fv-menu-group is-expanded">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="true">
+          <i class="ti ti-shopping-bag menu-icon"></i>
+          <span class="menu-text flex-1">Store</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/ecommerce/products.html" class="fv-menu-link"><span class="menu-text">Products</span></a></li>
+            <li><a href="../../apps/ecommerce/orders.html" class="fv-menu-link"><span class="menu-text">Orders</span></a></li>
+            <li><a href="../../apps/ecommerce/inventory.html" class="fv-menu-link"><span class="menu-text">Inventory</span></a></li>
+            <li><a href="../../apps/ecommerce/customers.html" class="fv-menu-link"><span class="menu-text">Customers</span></a></li>
+            <li><a href="../../apps/ecommerce/sellers.html" class="fv-menu-link"><span class="menu-text">Sellers</span></a></li>
+            <li><a href="../../apps/ecommerce/reports.html" class="fv-menu-link"><span class="menu-text">Reports</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li>
+      <a href="../../apps/chat.html" class="fv-menu-link">
+        <i class="ti ti-message-2 menu-icon"></i>
+        <span class="menu-text flex-1">Chat</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../apps/tasks.html" class="fv-menu-link">
+        <i class="ti ti-checklist menu-icon"></i>
+        <span class="menu-text flex-1">Tasks</span>
+        
+      </a>
+    </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-layout-kanban menu-icon"></i>
+          <span class="menu-text flex-1">Projects</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/projects/grid.html" class="fv-menu-link"><span class="menu-text">My Projects</span></a></li>
+            <li><a href="../../apps/projects/list.html" class="fv-menu-link"><span class="menu-text">Project List</span></a></li>
+            <li><a href="../../apps/projects/kanban.html" class="fv-menu-link"><span class="menu-text">Kanban Board</span></a></li>
+            <li><a href="../../apps/projects/activity.html" class="fv-menu-link"><span class="menu-text">Activity Stream</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-file-invoice menu-icon"></i>
+          <span class="menu-text flex-1">Invoice</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/invoice/list.html" class="fv-menu-link"><span class="menu-text">Invoice List</span></a></li>
+            <li><a href="../../apps/invoice/details.html" class="fv-menu-link"><span class="menu-text">Invoice Details</span></a></li>
+            <li><a href="../../apps/invoice/create.html" class="fv-menu-link"><span class="menu-text">Create Invoice</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group is-expanded">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="true">
+          <i class="ti ti-heart-handshake menu-icon"></i>
+          <span class="menu-text flex-1">CRM</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/crm/contacts.html" class="fv-menu-link"><span class="menu-text">Contacts</span></a></li>
+            <li><a href="../../apps/crm/deals.html" class="fv-menu-link"><span class="menu-text">Deals</span></a></li>
+            <li><a href="../../apps/crm/leads.html" class="fv-menu-link is-active" aria-current="page"><span class="menu-text">Leads</span></a></li>
+            <li><a href="../../apps/crm/pipeline.html" class="fv-menu-link"><span class="menu-text">Pipeline</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-users menu-icon"></i>
+          <span class="menu-text flex-1">Team</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/users/contacts.html" class="fv-menu-link"><span class="menu-text">Contacts</span></a></li>
+            <li><a href="../../apps/users/profile.html" class="fv-menu-link"><span class="menu-text">Profile</span></a></li>
+            <li><a href="../../apps/users/roles.html" class="fv-menu-link"><span class="menu-text">Roles</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-wallet menu-icon"></i>
+          <span class="menu-text flex-1">Finance</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/finance/expenses.html" class="fv-menu-link"><span class="menu-text">Expenses</span></a></li>
+            <li><a href="../../apps/finance/income.html" class="fv-menu-link"><span class="menu-text">Income</span></a></li>
+            <li><a href="../../apps/finance/transactions.html" class="fv-menu-link"><span class="menu-text">Transactions</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-id-badge-2 menu-icon"></i>
+          <span class="menu-text flex-1">People</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/hrm/staff.html" class="fv-menu-link"><span class="menu-text">Staff List</span></a></li>
+            <li><a href="../../apps/hrm/departments.html" class="fv-menu-link"><span class="menu-text">Departments</span></a></li>
+            <li><a href="../../apps/hrm/attendance.html" class="fv-menu-link"><span class="menu-text">Attendance</span></a></li>
+            <li><a href="../../apps/hrm/payroll.html" class="fv-menu-link"><span class="menu-text">Payroll</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li>
+      <a href="../../apps/email.html" class="fv-menu-link">
+        <i class="ti ti-mail menu-icon"></i>
+        <span class="menu-text flex-1">Email</span>
+        <span class="menu-badge rounded-full bg-danger px-1.5 py-[3px] text-[9px] font-extrabold uppercase leading-none text-white">New</span>
+      </a>
+    </li>
+              <li>
+      <a href="../../apps/support.html" class="fv-menu-link">
+        <i class="ti ti-headset menu-icon"></i>
+        <span class="menu-text flex-1">Help Desk</span>
+        
+      </a>
+    </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-ticket menu-icon"></i>
+          <span class="menu-text flex-1">Promotions</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/promo/coupons.html" class="fv-menu-link"><span class="menu-text">Coupons</span></a></li>
+            <li><a href="../../apps/promo/discounts.html" class="fv-menu-link"><span class="menu-text">Discounts</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-apps menu-icon"></i>
+          <span class="menu-text flex-1">Utilities</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../apps/file-manager.html" class="fv-menu-link"><span class="menu-text">File Manager</span></a></li>
+            <li><a href="../../apps/calendar.html" class="fv-menu-link"><span class="menu-text">Calendar</span></a></li>
+            <li><a href="../../apps/companies.html" class="fv-menu-link"><span class="menu-text">Companies</span></a></li>
+            <li><a href="../../apps/todo.html" class="fv-menu-link"><span class="menu-text">Todo</span></a></li>
+          </ul>
+        </div>
+      </li>
+            </ul>
+
+            <p class="fv-menu-section">Pages & Tools</p>
+            <ul class="space-y-0.5">
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-lock menu-icon"></i>
+          <span class="menu-text flex-1">Authentication</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../pages/auth/sign-in.html" class="fv-menu-link"><span class="menu-text">Sign In (Centered)</span></a></li>
+            <li><a href="../../pages/auth/sign-in-split.html" class="fv-menu-link"><span class="menu-text">Sign In (Split)</span></a></li>
+            <li><a href="../../pages/auth/sign-up.html" class="fv-menu-link"><span class="menu-text">Sign Up</span></a></li>
+            <li><a href="../../pages/auth/reset-password.html" class="fv-menu-link"><span class="menu-text">Reset Password</span></a></li>
+            <li><a href="../../pages/auth/two-factor.html" class="fv-menu-link"><span class="menu-text">Two-Factor (2FA)</span></a></li>
+            <li><a href="../../pages/auth/lock-screen.html" class="fv-menu-link"><span class="menu-text">Lock Screen</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-file-text menu-icon"></i>
+          <span class="menu-text flex-1">Pages</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../pages/pricing.html" class="fv-menu-link"><span class="menu-text">Pricing</span></a></li>
+            <li><a href="../../pages/faq.html" class="fv-menu-link"><span class="menu-text">FAQ</span></a></li>
+            <li><a href="../../pages/timeline.html" class="fv-menu-link"><span class="menu-text">Timeline</span></a></li>
+            <li><a href="../../pages/gallery.html" class="fv-menu-link"><span class="menu-text">Gallery</span></a></li>
+            <li><a href="../../pages/maintenance.html" class="fv-menu-link"><span class="menu-text">Maintenance</span></a></li>
+            <li><a href="../../pages/errors/404.html" class="fv-menu-link"><span class="menu-text">404 Error</span></a></li>
+            <li><a href="../../pages/errors/500.html" class="fv-menu-link"><span class="menu-text">500 Error</span></a></li>
+          </ul>
+        </div>
+      </li>
+              <li>
+      <a href="../../pages/layout-options.html" class="fv-menu-link">
+        <i class="ti ti-layout menu-icon"></i>
+        <span class="menu-text flex-1">Layout Options</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/base-ui.html" class="fv-menu-link">
+        <i class="ti ti-components menu-icon"></i>
+        <span class="menu-text flex-1">Base UI</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/widgets.html" class="fv-menu-link">
+        <i class="ti ti-box-padding menu-icon"></i>
+        <span class="menu-text flex-1">Widgets</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/charts.html" class="fv-menu-link">
+        <i class="ti ti-chart-bar menu-icon"></i>
+        <span class="menu-text flex-1">Charts</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/forms.html" class="fv-menu-link">
+        <i class="ti ti-forms menu-icon"></i>
+        <span class="menu-text flex-1">Forms</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/tables.html" class="fv-menu-link">
+        <i class="ti ti-table menu-icon"></i>
+        <span class="menu-text flex-1">Tables</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/icons.html" class="fv-menu-link">
+        <i class="ti ti-mood-smile menu-icon"></i>
+        <span class="menu-text flex-1">Icons</span>
+        
+      </a>
+    </li>
+              <li>
+      <a href="../../pages/maps.html" class="fv-menu-link">
+        <i class="ti ti-map-2 menu-icon"></i>
+        <span class="menu-text flex-1">Maps</span>
+        
+      </a>
+    </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-list-details menu-icon"></i>
+          <span class="menu-text flex-1">Nested Menus</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../../pages/menu-levels/second-level.html" class="fv-menu-link"><span class="menu-text">Level Two</span></a></li>
+            <li><a href="../../pages/menu-levels/third-level.html" class="fv-menu-link"><span class="menu-text">Level Three</span></a></li>
+          </ul>
+        </div>
+      </li>
+            </ul>
+          </nav>
+
+          <div class="sidebar-extra mt-5 space-y-3">
+            <div class="sidebar-support">
+              <p class="text-[12px] font-bold text-nav-active">Need a hand?</p>
+              <a href="mailto:help@fivera.dev" class="mt-1.5 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
+                <i class="ti ti-mail text-[14px]"></i> help@fivera.dev
+              </a>
+              <a href="tel:+1234567890" class="mt-1 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
+                <i class="ti ti-headset text-[14px]"></i> +1 (234) 567-890
+              </a>
+            </div>
+
+            <div class="sidebar-promo">
+              <span class="relative z-10 inline-flex items-center rounded-full bg-white/20 px-2 py-[3px] text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-white">Style guide</span>
+              <p class="relative z-10 mt-2 text-[13.5px] font-bold leading-snug text-white">Explore UI building blocks</p>
+              <p class="relative z-10 mt-1 text-[12px] text-white/75">58 pages · 177 icons · 8 presets</p>
+              <a href="../../pages/base-ui.html" class="relative z-10 mt-2.5 block w-full rounded-[5px] bg-white py-1.5 text-center text-[12px] font-bold text-[#1b4f96] transition-colors hover:bg-white/90">Open Style Guide</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+<header class="app-topbar">
+        <div class="app-topbar-inner flex h-full items-center gap-1 px-4 lg:px-5">
+          <button type="button" id="sidenav-mobile-toggle" class="fv-btn fv-btn-primary fv-btn-icon lg:hidden" aria-label="Open sidebar">
+            <i class="ti ti-menu-2 text-[19px]"></i>
+          </button>
+
+          <div class="relative ms-2 hidden items-center xl:flex">
+            <i class="ti ti-search pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[15px] text-topbar-item"></i>
+            <input type="search" class="fv-search-input" placeholder="Search anything..." aria-label="Quick search" />
+          </div>
+
+          <!-- Mega menu -->
+          <div class="fv-dd ms-2 hidden md:block">
+            <button type="button" class="fv-topbar-link fv-dd-toggle">
+              Explore <i class="ti ti-chevron-down text-[12px]"></i>
+            </button>
+            <div class="fv-dd-menu left-0 w-[640px] max-w-[86vw] p-3">
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <div class="p-1.5">
+                  <h5 class="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-[0.06em] text-subtle">Storefront</h5>
+                  <ul>
+                    <li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Catalog</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Orders</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Customers</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Discounts</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Reports</a></li>
+                  </ul>
+                </div>
+<div class="p-1.5">
+                  <h5 class="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-[0.06em] text-subtle">Operations</h5>
+                  <ul>
+                    <li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Inventory</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Vendors</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Help Desk</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Staff</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Payroll</a></li>
+                  </ul>
+                </div>
+<div class="p-1.5">
+                  <h5 class="mb-1.5 px-2 text-[11px] font-extrabold uppercase tracking-[0.06em] text-subtle">Insights</h5>
+                  <ul>
+                    <li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Analytics</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Finance</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Projects</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Traffic</a></li><li><a href="#" class="fv-dd-item py-1.5 text-[12.5px]"><i class="ti ti-chevron-right text-[12px] text-subtle"></i> Forecast</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apps dropdown -->
+          <div class="fv-dd hidden md:block">
+            <button type="button" class="fv-topbar-link fv-dd-toggle">
+              Shortcuts <i class="ti ti-chevron-down text-[12px]"></i>
+            </button>
+            <div class="fv-dd-menu left-0 w-[290px] p-2.5">
+              <div class="grid grid-cols-4 gap-1">
+                <a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-[18px] text-primary"><i class="ti ti-mail"></i></span>
+                  Mail
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-info/10 text-[18px] text-info"><i class="ti ti-calendar"></i></span>
+                  Calendar
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-warning/10 text-[18px] text-warning"><i class="ti ti-folder"></i></span>
+                  Files
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-secondary/10 text-[18px] text-secondary"><i class="ti ti-message-2"></i></span>
+                  Chat
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-success/10 text-[18px] text-success"><i class="ti ti-checklist"></i></span>
+                  Tasks
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-danger/10 text-[18px] text-danger"><i class="ti ti-file-invoice"></i></span>
+                  Invoices
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-[18px] text-primary"><i class="ti ti-shopping-bag"></i></span>
+                  Catalog
+                </a>
+<a href="#" class="flex flex-col items-center gap-1.5 rounded-md px-1 py-2.5 text-center text-[11px] font-semibold text-ink transition-colors hover:bg-soft">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-info/10 text-[18px] text-info"><i class="ti ti-chart-bar"></i></span>
+                  Reports
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topbar right -->
+          <div class="ms-auto flex items-center gap-0.5">
+            <button type="button" id="theme-toggle" class="fv-topbar-icon" aria-label="Toggle color theme" title="Toggle theme">
+              <i id="theme-icon" class="ti ti-sun text-[19px]"></i>
+            </button>
+            <button type="button" id="customizer-toggle" class="fv-topbar-icon" aria-label="Open theme studio" title="Theme studio">
+              <i class="ti ti-palette text-[19px]"></i>
+            </button>
+
+            <!-- Notifications -->
+            <div class="fv-dd">
+              <button type="button" class="fv-topbar-icon fv-dd-toggle" aria-label="Notifications" title="Notifications">
+                <i class="ti ti-bell text-[19px]"></i>
+                <span id="notif-badge" class="absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-danger px-1 text-[9.5px] font-extrabold leading-none text-white">5</span>
+              </button>
+              <div class="fv-dd-menu right-0 w-[340px] max-w-[90vw] p-0">
+                <div class="flex items-center justify-between gap-3 border-b border-dashed border-line px-3.5 py-3">
+                  <div>
+                    <h5 class="text-[11px] font-extrabold uppercase tracking-[0.07em] text-subtle">Notifications</h5>
+                    <p class="text-[12px] text-subtle"><span class="font-bold text-ink">5</span> unread updates</p>
+                  </div>
+                </div>
+                <div class="fv-scroll max-h-[330px] overflow-y-auto p-1.5">
+                  <a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-primary/12 text-[16px] text-primary"><i class="ti ti-message-2"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Amara Okafor</b> shared feedback on <b class="font-bold">Holiday Campaign</b></p>
+                      <p class="mt-0.5 text-[11px] text-subtle">8 minutes ago</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-info/12 text-[16px] text-info"><i class="ti ti-cloud-upload"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Owen Clarke</b> uploaded 14 files to <b class="font-bold">Product Photos</b></p>
+                      <p class="mt-0.5 text-[11px] text-subtle">22 minutes ago</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-warning/12 text-[16px] text-warning"><i class="ti ti-alert-triangle"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Low stock alert</b> — Vista 27-inch 4K Monitor has 8 units left</p>
+                      <p class="mt-0.5 text-[11px] text-subtle">Just now</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-secondary/12 text-[16px] text-secondary"><i class="ti ti-pencil"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Kenji Sato</b> mentioned you in <b class="font-bold">Q1 Pricing Plan</b></p>
+                      <p class="mt-0.5 text-[11px] text-subtle">35 minutes ago</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-success/12 text-[16px] text-success"><i class="ti ti-calendar-event"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Zoe Carter</b> booked <b class="font-bold">Catalog Review</b> for Friday</p>
+                      <p class="mt-0.5 text-[11px] text-subtle">1 hour ago</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-success/12 text-[16px] text-success"><i class="ti ti-rocket"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Deploy #482</b> — storefront finished deploying to production</p>
+                      <p class="mt-0.5 text-[11px] text-subtle">20 minutes ago</p>
+                    </div>
+                  </a>
+<a href="#" class="flex items-start gap-2.5 rounded-md p-2 transition-colors hover:bg-soft">
+                    <span class="fv-icon-circle h-9 w-9 bg-primary/12 text-[16px] text-primary"><i class="ti ti-cash"></i></span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[12.5px] leading-snug text-ink"><b class="font-bold">Payout batch</b> — 12 vendor payouts are ready for approval</p>
+                      <p class="mt-0.5 text-[11px] text-subtle">2 hours ago</p>
+                    </div>
+                  </a>
+                </div>
+                <div class="border-t border-line p-2">
+                  <button type="button" id="notif-read-all" class="fv-btn fv-btn-soft w-full">Mark all as read</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="fv-dd ms-1">
+              <button type="button" class="fv-dd-toggle flex h-9 cursor-pointer items-center gap-2 rounded-md px-1.5 transition-colors hover:bg-soft" aria-label="Account menu">
+                <span class="fv-avatar h-8 w-8 text-[11.5px]">AM</span>
+                <span class="hidden text-left leading-tight md:block">
+                  <span class="block text-[12.5px] font-bold text-ink">Alex Morgan</span>
+                  <span class="block text-[10.5px] text-subtle">Admin Head</span>
+                </span>
+                <i class="ti ti-chevron-down hidden text-[12px] text-subtle md:block"></i>
+              </button>
+              <div class="fv-dd-menu right-0 w-[250px] p-2">
+                <div class="mb-1.5 flex items-center gap-2.5 rounded-md bg-soft px-2.5 py-2">
+                  <span class="fv-avatar h-9 w-9 text-[12px]">AM</span>
+                  <div>
+                    <p class="text-[13px] font-bold text-ink">Alex Morgan</p>
+                    <p class="text-[11px] text-subtle">Admin Head</p>
+                  </div>
+                </div>
+                <a href="../../apps/users/profile.html" class="fv-dd-item"><i class="ti ti-user text-[16px] text-subtle"></i> Profile</a>
+                <a href="#" class="fv-dd-item"><i class="ti ti-bell text-[16px] text-subtle"></i> Notifications</a>
+                <a href="#" class="fv-dd-item"><i class="ti ti-settings text-[16px] text-subtle"></i> Account Settings</a>
+                <a href="../../apps/support.html" class="fv-dd-item"><i class="ti ti-lifebuoy text-[16px] text-subtle"></i> Help Desk</a>
+                <a href="../../pages/auth/lock-screen.html" class="fv-dd-item"><i class="ti ti-lock text-[16px] text-subtle"></i> Lock Screen</a>
+                <div class="fv-dd-divider"></div>
+                <a href="../../pages/auth/sign-in.html" class="fv-dd-item text-danger!"><i class="ti ti-logout text-[16px]"></i> Log Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="app-main">
+        <div class="flex-1 px-4 py-5 lg:px-6">
+          <div class="app-container w-full">
+            <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+              <h4 class="text-[19px] font-extrabold leading-none text-ink">Leads</h4>
+              <nav aria-label="Breadcrumb">
+                <ol class="flex items-center gap-1.5 text-[12.5px] text-subtle">
+                  <li><a href="../../index.html" class="transition-colors hover:text-primary">Fivera</a></li>
+                  <li><i class="ti ti-chevron-right text-[11px]"></i></li>
+                  <li><span>CRM</span></li>
+                  <li><i class="ti ti-chevron-right text-[11px]"></i></li>
+                  <li class="font-bold text-primary">Leads</li>
+                </ol>
+              </nav>
+            </div>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"><div class="fv-card">
+    <div class="flex items-start justify-between gap-3 p-5">
+      <div>
+        <h5 class="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-subtle">Total Leads</h5>
+        <h3 class="my-2.5 text-[22px] font-extrabold leading-none text-ink">1,284</h3>
+        <p class="text-[12px] text-subtle"><span class="mr-1.5 font-bold text-success"><i class="ti ti-arrow-up text-[13px] align-middle"></i> 18.2%</span> <span class="whitespace-nowrap">Since last month</span></p>
+      </div>
+      <span class="fv-icon-circle h-11 w-11 bg-primary/10 text-[22px] text-primary"><i class="ti ti-target"></i></span>
+    </div>
+  </div><div class="fv-card">
+    <div class="flex items-start justify-between gap-3 p-5">
+      <div>
+        <h5 class="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-subtle">Qualified</h5>
+        <h3 class="my-2.5 text-[22px] font-extrabold leading-none text-ink">486</h3>
+        <p class="text-[12px] text-subtle"><span class="mr-1.5 font-bold text-success"><i class="ti ti-arrow-up text-[13px] align-middle"></i> 9.1%</span> <span class="whitespace-nowrap">Since last month</span></p>
+      </div>
+      <span class="fv-icon-circle h-11 w-11 bg-success/10 text-[22px] text-success"><i class="ti ti-circle-check"></i></span>
+    </div>
+  </div><div class="fv-card">
+    <div class="flex items-start justify-between gap-3 p-5">
+      <div>
+        <h5 class="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-subtle">Contacted</h5>
+        <h3 class="my-2.5 text-[22px] font-extrabold leading-none text-ink">312</h3>
+        <p class="text-[12px] text-subtle"><span class="mr-1.5 font-bold text-success"><i class="ti ti-arrow-up text-[13px] align-middle"></i> 4.4%</span> <span class="whitespace-nowrap">Since last month</span></p>
+      </div>
+      <span class="fv-icon-circle h-11 w-11 bg-info/10 text-[22px] text-info"><i class="ti ti-phone"></i></span>
+    </div>
+  </div><div class="fv-card">
+    <div class="flex items-start justify-between gap-3 p-5">
+      <div>
+        <h5 class="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-subtle">Unqualified</h5>
+        <h3 class="my-2.5 text-[22px] font-extrabold leading-none text-ink">96</h3>
+        <p class="text-[12px] text-subtle"><span class="mr-1.5 font-bold text-danger"><i class="ti ti-arrow-down text-[13px] align-middle"></i> 1.8%</span> <span class="whitespace-nowrap">Since last month</span></p>
+      </div>
+      <span class="fv-icon-circle h-11 w-11 bg-danger/10 text-[22px] text-danger"><i class="ti ti-circle-x"></i></span>
+    </div>
+  </div></div>
+<div class="mt-4"><div class="fv-card" data-table data-rows-per-page="5">
+    <div class="fv-card-header">
+      <h4 class="fv-card-title">Lead List</h4>
+      <div class="flex items-center gap-1.5"><div class="relative hidden sm:block"><i class="ti ti-search pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[13px] text-subtle"></i><input class="fv-input h-8 w-[180px] rounded-full pl-8 pr-3" placeholder="Search..." /></div><button type="button" class="fv-btn fv-btn-primary"><i class="ti plus text-[14px]"></i> Add Lead</button></div>
+    </div>
+    <div class="flex-1 overflow-x-auto">
+      <table class="fv-table"><thead><tr><th>Lead</th><th>Source</th><th>Score</th><th>Status</th><th>Created</th><th>Owner</th></tr></thead><tbody><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">HP</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Hannah Price</h5><span class="cell-sub">hannah@lumenretail.example</span></div></div></td><td><span class="fv-badge bg-info/15 text-info">Website</span></td><td>86</td><td><span class="fv-badge bg-success/15 text-success">Qualified</span></td><td>28 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">KS</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Kenji Sato</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">EC</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Ethan Cole</h5><span class="cell-sub">ethan@vertexmedia.example</span></div></div></td><td><span class="fv-badge bg-success/15 text-success">Referral</span></td><td>74</td><td><span class="fv-badge bg-secondary/15 text-secondary">Contacted</span></td><td>27 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">AO</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Amara Okafor</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">PS</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Priya Sharma</h5><span class="cell-sub">priya@bluebirdlabs.example</span></div></div></td><td><span class="fv-badge bg-warning/15 text-warning">Campaign</span></td><td>62</td><td><span class="fv-badge bg-secondary/15 text-secondary">Contacted</span></td><td>26 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">RM</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Ryan Mitchell</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">LT</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Liam Turner</h5><span class="cell-sub">liam@arcadiafoods.example</span></div></div></td><td><span class="fv-badge bg-secondary/15 text-secondary">Outbound</span></td><td>41</td><td><span class="fv-badge bg-danger/15 text-danger">Unqualified</span></td><td>25 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">CA</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Chloe Adams</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">SB</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Sofia Bennett</h5><span class="cell-sub">sofia@pinecrest.example</span></div></div></td><td><span class="fv-badge bg-info/15 text-info">Website</span></td><td>91</td><td><span class="fv-badge bg-success/15 text-success">Qualified</span></td><td>24 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">LF</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Leo Fischer</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">ML</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Marcus Lee</h5><span class="cell-sub">marcus@kitesystems.example</span></div></div></td><td><span class="fv-badge bg-success/15 text-success">Referral</span></td><td>78</td><td><span class="fv-badge bg-info/15 text-info">New</span></td><td>23 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">KS</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Kenji Sato</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">IM</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Isabella Moore</h5><span class="cell-sub">isabella@northwind.example</span></div></div></td><td><span class="fv-badge bg-warning/15 text-warning">Campaign</span></td><td>58</td><td><span class="fv-badge bg-secondary/15 text-secondary">Contacted</span></td><td>22 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">AO</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Amara Okafor</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">OG</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Oliver Grant</h5><span class="cell-sub">oliver@lumenretail.example</span></div></div></td><td><span class="fv-badge bg-secondary/15 text-secondary">Outbound</span></td><td>35</td><td><span class="fv-badge bg-danger/15 text-danger">Unqualified</span></td><td>21 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">RM</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Ryan Mitchell</h5></div></div></td></tr><tr><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">TG</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Tessa Grant</h5><span class="cell-sub">ava@vertexmedia.example</span></div></div></td><td><span class="fv-badge bg-info/15 text-info">Website</span></td><td>88</td><td><span class="fv-badge bg-success/15 text-success">Qualified</span></td><td>20 Dec 2026</td><td><div class="flex items-center gap-2.5"><span class="fv-avatar h-8 w-8 text-[11px]">CA</span><div><h5 class="text-[13.5px] font-bold leading-tight text-ink">Chloe Adams</h5></div></div></td></tr></tbody></table>
+    </div>
+    <div class="fv-card-footer"><p data-table-info></p><div class="flex items-center gap-0.5" data-table-pager></div></div>
+  </div></div>
+          </div>
+        </div>
+
+<footer class="mt-auto border-t border-line px-5 py-3.5 text-[12px] text-subtle">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p>© 2026 <span class="font-bold text-ink">Fivera</span>. Crafted for modern commerce teams.</p>
+            <div class="flex items-center gap-4">
+              <a href="#" class="transition-colors hover:text-primary">About Us</a>
+              <a href="#" class="transition-colors hover:text-primary">Help</a>
+              <a href="#" class="transition-colors hover:text-primary">Support</a>
+              <a href="#" class="transition-colors hover:text-primary">Contact Us</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+      <div class="app-backdrop" id="app-backdrop" aria-hidden="true"></div>
+      <div id="customizer-backdrop" class="pointer-events-none fixed inset-0 z-[70] bg-slate-950/45 opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
+<aside id="customizer" class="fixed inset-y-0 right-0 z-[80] flex w-[380px] max-w-[92vw] translate-x-full flex-col bg-surface shadow-2xl transition-transform duration-300" aria-label="Theme studio" aria-hidden="true">
+        <header class="relative shrink-0 overflow-hidden bg-gradient-to-br from-[#2f7ddb] via-[#266ecb] to-[#1a57a8] px-5 py-4 text-white">
+          <span class="pointer-events-none absolute -right-8 -top-10 h-32 w-32 rounded-full bg-white/10"></span>
+          <span class="pointer-events-none absolute -bottom-16 left-12 h-32 w-32 rounded-full bg-white/5"></span>
+          <div class="relative flex items-center justify-between gap-3">
+            <h5 class="text-[14px] font-extrabold uppercase tracking-[0.08em]">Theme Studio</h5>
+            <button type="button" id="customizer-close" class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/20 text-[16px] transition-colors hover:bg-white/30" aria-label="Close customizer">
+              <i class="ti ti-x"></i>
+            </button>
+          </div>
+          <p class="relative mt-1.5 text-[12.5px] italic text-white/85">Adjust colors, navigation and layout — every change applies instantly.</p>
+        </header>
+
+        <div class="fv-scroll flex-1 space-y-6 overflow-y-auto px-5 py-5">
+          <!-- Theme Presets -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Theme Presets</h6>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" class="fv-preset" data-preset="default" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f3f5fa; --pt-side: #1e1f27; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #e3e8f2; --pt-accent: #236dc9; --pt-accent2: #e6b566">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Classic</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="minimal" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f2f4f7; --pt-side: #f1f2f7; --pt-top: #f4f6fa; --pt-card: #ffffff; --pt-line: #e2e6ed; --pt-accent: #236dc9; --pt-accent2: #02bc9c">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Mist</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="modern" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f1f4fb; --pt-side: linear-gradient(150deg, #1b4d70, #40306b); --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #e2e7f1; --pt-accent: #7b70ef; --pt-accent2: #5bc3e1">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Aurora</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="material" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f5f5f7; --pt-side: #ffffff; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #e5e7eb; --pt-accent: #236dc9; --pt-accent2: #f9bf59">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Paper</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="saas" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #eef3fa; --pt-side: #1b2e4a; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #dfe6f0; --pt-accent: #236dc9; --pt-accent2: #5bc3e1">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Harbor</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="flat" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f4f6fa; --pt-side: #eef0f5; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #e3e7ef; --pt-accent: #02bc9c; --pt-accent2: #f9bf59">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Breeze</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="galaxy" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #17181e; --pt-side: #1e1f27; --pt-top: #1e1f27; --pt-card: #1e1f27; --pt-line: #2a2f3b; --pt-accent: #5bc3e1; --pt-accent2: #7b70ef">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Midnight</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="luxe" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f6f4f9; --pt-side: #ffffff; --pt-top: #1e1f27; --pt-card: #ffffff; --pt-line: #e8e2ee; --pt-accent: #b0813f; --pt-accent2: #1e1f27">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Sand</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Color Scheme -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Color Scheme</h6>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label>
+                <input type="radio" name="color-scheme" value="light" class="peer sr-only" data-color-scheme />
+                <span class="fv-radio-tile"><i class="ti ti-sun text-[19px]"></i> Light</span>
+              </label>
+              <label>
+                <input type="radio" name="color-scheme" value="dark" class="peer sr-only" data-color-scheme />
+                <span class="fv-radio-tile"><i class="ti ti-moon text-[19px]"></i> Dark</span>
+              </label>
+              <label>
+                <input type="radio" name="color-scheme" value="system" class="peer sr-only" data-color-scheme />
+                <span class="fv-radio-tile"><i class="ti ti-device-desktop text-[19px]"></i> System</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Header Color -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Header Color</h6>
+            <div class="grid grid-cols-4 gap-2">
+              <label>
+                <input type="radio" name="topbar-color" value="light" class="peer sr-only" data-topbar-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-white"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Light</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="topbar-color" value="dark" class="peer sr-only" data-topbar-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-[#1e1f27]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Dark</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="topbar-color" value="gray" class="peer sr-only" data-topbar-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-[#eef0f5]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Gray</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="topbar-color" value="gradient" class="peer sr-only" data-topbar-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-gradient-to-r from-[#1a4a67] to-[#2c2f63]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Gradient</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Sidebar Color -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Sidebar Color</h6>
+            <div class="grid grid-cols-4 gap-2">
+              <label>
+                <input type="radio" name="sidenav-color" value="light" class="peer sr-only" data-sidenav-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-white"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Light</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="sidenav-color" value="dark" class="peer sr-only" data-sidenav-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-[#1e1f27]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Dark</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="sidenav-color" value="gray" class="peer sr-only" data-sidenav-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-[#f1f2f7]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Gray</span>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="sidenav-color" value="gradient" class="peer sr-only" data-sidenav-color />
+                <span class="fv-swatch-card">
+                  <span class="fv-swatch-frame">
+                    <span class="fv-swatch-tile bg-gradient-to-br from-[#1b4d70] to-[#40306b]"></span>
+                  </span>
+                  <span class="mt-1 block text-[11px] font-bold text-ink">Gradient</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Sidebar Size -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Sidebar Size</h6>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label>
+                <input type="radio" name="sidenav-size" value="default" class="peer sr-only" data-sidenav-size />
+                <span class="fv-radio-tile">
+                  <span class="fv-size-preview">
+                    <span class="sz-side" style="width: 18px"></span>
+                    <span class="sz-main" style="left: 22px"></span>
+                  </span>
+                  Full
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="sidenav-size" value="compact" class="peer sr-only" data-sidenav-size />
+                <span class="fv-radio-tile">
+                  <span class="fv-size-preview">
+                    <span class="sz-side" style="width: 8px"></span>
+                    <span class="sz-main" style="left: 11px"></span>
+                  </span>
+                  Compact
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="sidenav-size" value="offcanvas" class="peer sr-only" data-sidenav-size />
+                <span class="fv-radio-tile">
+                  <span class="fv-size-preview">
+                    <span class="sz-side" style="width: 18px"></span>
+                    <span class="sz-main" style="left: 20px; z-index: 1"></span>
+                  </span>
+                  Drawer
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Layout Width -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Layout Width</h6>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label>
+                <input type="radio" name="layout-width" value="fluid" class="peer sr-only" data-layout-width />
+                <span class="fv-radio-tile"><i class="ti ti-maximize text-[18px]"></i> Fluid</span>
+              </label>
+              <label>
+                <input type="radio" name="layout-width" value="boxed" class="peer sr-only" data-layout-width />
+                <span class="fv-radio-tile"><i class="ti ti-box-padding text-[18px]"></i> Boxed</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Sidebar User Info -->
+          <section class="flex items-center justify-between gap-3">
+            <div>
+              <h6 class="text-[12.5px] font-extrabold text-ink">Sidebar User Info</h6>
+              <p class="mt-0.5 text-[11.5px] text-subtle">Show the profile block in the sidebar.</p>
+            </div>
+            <label class="inline-flex cursor-pointer items-center">
+              <input type="checkbox" id="sidenav-user-toggle" class="fv-switch-on peer sr-only" />
+              <span class="fv-switch"></span>
+            </label>
+          </section>
+        </div>
+
+        <footer class="flex shrink-0 items-center gap-2 border-t border-line px-5 py-3.5">
+          <button type="button" id="customizer-reset" class="fv-btn fv-btn-soft flex-1 py-2.5"><i class="ti ti-refresh text-[14px]"></i> Reset Settings</button>
+        </footer>
+      </aside>
+    </div>
+
+    <script src="../../assets/js/app.js"></script>
+  </body>
+</html>

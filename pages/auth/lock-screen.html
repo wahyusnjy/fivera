@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lock Screen | Fivera — Admin Dashboard Template</title>
+    <meta name="description" content="Fivera admin dashboard template — Lock Screen page." />
+    <meta name="author" content="Fivera Studio" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/icons.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body class="bg-canvas">
+    <main class="flex min-h-screen items-center justify-center px-4 py-10">
+      <div class="w-full max-w-[400px]">
+        <a href="../../index.html" class="mb-5 flex items-center justify-center gap-2.5" aria-label="Fivera home">
+          <svg class="h-8 w-8" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="fv-lock-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0d9488" />
+                <stop offset="1" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#fv-lock-logo)" />
+            <path d="M11 8.5h10.6v3.4h-7v2.8h5.7v3.4h-5.7v5.5H11V8.5z" fill="#fff" />
+          </svg>
+          <span class="text-[23px] font-extrabold tracking-tight text-ink">Fivera</span>
+        </a>
+
+        <div class="fv-card">
+          <div class="fv-card-body p-6! text-center">
+            <span class="fv-avatar mx-auto h-16 w-16 text-[20px]">AM</span>
+            <h4 class="mt-3 text-[18px] font-extrabold text-ink">Alex Morgan</h4>
+            <p class="mt-0.5 text-[12px] text-subtle">Session locked due to inactivity</p>
+
+            <form class="mt-5 space-y-3.5 text-left" onsubmit="window.location.href='../../index.html'; return false;">
+              <div>
+                <label class="fv-label" for="unlock-pass">Password</label>
+                <input id="unlock-pass" class="fv-input h-10" type="password" value="fivera-demo" placeholder="Enter your password to unlock" required />
+              </div>
+              <button type="submit" class="fv-btn fv-btn-primary h-10 w-full"><i class="ti ti-lock-open text-[16px]"></i> Unlock Workspace</button>
+            </form>
+
+            <p class="mt-4 text-[12px] text-subtle">
+              Not Alex? <a href="sign-in.html" class="font-bold text-primary hover:underline">Switch account</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

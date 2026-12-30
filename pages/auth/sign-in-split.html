@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign In (Split) | Fivera — Admin Dashboard Template</title>
+    <meta name="description" content="Fivera admin dashboard template — Split screen Sign In page." />
+    <meta name="author" content="Fivera Studio" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/icons.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body class="bg-canvas">
+    <main class="grid min-h-screen grid-cols-1 lg:grid-cols-12">
+      <!-- Left editorial showcase panel -->
+      <section class="relative hidden flex-col justify-between overflow-hidden bg-[#11161b] p-10 text-white lg:col-span-6 lg:flex xl:col-span-7">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"></div>
+
+        <a href="../../index.html" class="relative flex items-center gap-2.5" aria-label="Fivera home">
+          <svg class="h-8 w-8" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="fv-split-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0d9488" />
+                <stop offset="1" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#fv-split-logo)" />
+            <path d="M11 8.5h10.6v3.4h-7v2.8h5.7v3.4h-5.7v5.5H11V8.5z" fill="#fff" />
+          </svg>
+          <span class="text-[22px] font-extrabold tracking-tight text-white">Fivera</span>
+        </a>
+
+        <div class="relative max-w-lg space-y-6">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11.5px] font-semibold text-teal-300">
+            <span class="h-2 w-2 rounded-full bg-teal-400"></span> Commerce &amp; Operations Suite v1.0
+          </span>
+          <h1 class="text-[32px] font-extrabold leading-tight tracking-tight text-white">
+            Manage orders, regional analytics, and team workflows from one unified workspace.
+          </h1>
+          <p class="text-[14px] leading-relaxed text-slate-300">
+            Built with clean tokens, offline-ready charts and world maps, and instant Theme Studio customization across 59+ pages.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+              <p class="text-[20px] font-extrabold text-white">99.98%</p>
+              <p class="mt-0.5 text-[11.5px] text-slate-400">Uptime SLA</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+              <p class="text-[20px] font-extrabold text-teal-400">142+</p>
+              <p class="mt-0.5 text-[11.5px] text-slate-400">Global Regions</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/5 p-3.5">
+              <p class="text-[20px] font-extrabold text-indigo-300">4.9/5</p>
+              <p class="mt-0.5 text-[11.5px] text-slate-400">Team Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="relative text-[12px] text-slate-400">© 2026 Fivera Studio. All rights reserved.</p>
+      </section>
+
+      <!-- Right form panel -->
+      <section class="flex flex-col items-center justify-center bg-surface px-6 py-10 lg:col-span-6 xl:col-span-5">
+        <div class="w-full max-w-[400px]">
+          <div class="mb-5 flex flex-wrap items-center gap-1.5">
+            <a href="sign-in.html" class="rounded-full border border-line bg-soft px-3 py-1 text-[11.5px] font-semibold text-subtle transition-colors hover:border-primary hover:text-primary">Centered</a>
+            <a href="sign-in-split.html" class="rounded-full bg-primary px-3 py-1 text-[11.5px] font-bold text-white">Split Screen</a>
+            <a href="two-factor.html" class="rounded-full border border-line bg-soft px-3 py-1 text-[11.5px] font-semibold text-subtle transition-colors hover:border-primary hover:text-primary">2FA / OTP</a>
+            <a href="lock-screen.html" class="rounded-full border border-line bg-soft px-3 py-1 text-[11.5px] font-semibold text-subtle transition-colors hover:border-primary hover:text-primary">Lock Screen</a>
+          </div>
+
+          <h2 class="text-[22px] font-extrabold text-ink">Sign in to Fivera</h2>
+          <p class="mt-1 text-[13px] text-subtle">Enter your workspace credentials to access the dashboard.</p>
+
+          <form class="mt-6 space-y-4" onsubmit="window.location.href='../../index.html'; return false;">
+            <div>
+              <label class="fv-label" for="split-email">Work email</label>
+              <input id="split-email" class="fv-input h-10" type="email" value="admin@fivera.dev" placeholder="you@company.com" required />
+            </div>
+            <div>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="fv-label mb-0!" for="split-pass">Password</label>
+                <a href="reset-password.html" class="text-[12px] font-semibold text-primary hover:underline">Forgot password?</a>
+              </div>
+              <input id="split-pass" class="fv-input h-10" type="password" value="fivera-demo" placeholder="Enter your password" required />
+            </div>
+            <label class="flex cursor-pointer items-center gap-2 text-[12.5px] text-ink">
+              <input type="checkbox" class="h-4 w-4 accent-primary" checked /> Keep me signed in for 30 days
+            </label>
+            <button type="submit" class="fv-btn fv-btn-primary h-10 w-full"><i class="ti ti-login text-[16px]"></i> Continue to Dashboard</button>
+          </form>
+
+          <div class="my-5 flex items-center gap-3"><span class="h-px flex-1 bg-line"></span><span class="text-[11px] font-semibold text-subtle">or sign in with</span><span class="h-px flex-1 bg-line"></span></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" class="fv-btn fv-btn-outline h-9"><i class="ti ti-brand-google text-[16px]"></i> Google</button>
+            <button type="button" class="fv-btn fv-btn-outline h-9"><i class="ti ti-brand-github text-[16px]"></i> GitHub</button>
+          </div>
+
+          <p class="mt-6 text-center text-[12.5px] text-subtle">
+            Don't have an account? <a href="sign-up.html" class="font-bold text-primary hover:underline">Sign up</a> ·
+            <a href="../../index.html" class="font-semibold text-ink hover:text-primary">Back home</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

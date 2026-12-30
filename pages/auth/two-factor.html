@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two-Factor Verification | Fivera — Admin Dashboard Template</title>
+    <meta name="description" content="Fivera admin dashboard template — Two-Factor Authentication page." />
+    <meta name="author" content="Fivera Studio" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../assets/css/icons.css" />
+    <link rel="stylesheet" href="../../assets/css/app.css" />
+  </head>
+  <body class="bg-canvas">
+    <main class="flex min-h-screen items-center justify-center px-4 py-10">
+      <div class="w-full max-w-[420px]">
+        <a href="../../index.html" class="mb-5 flex items-center justify-center gap-2.5" aria-label="Fivera home">
+          <svg class="h-8 w-8" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="fv-2fa-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0d9488" />
+                <stop offset="1" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#fv-2fa-logo)" />
+            <path d="M11 8.5h10.6v3.4h-7v2.8h5.7v3.4h-5.7v5.5H11V8.5z" fill="#fff" />
+          </svg>
+          <span class="text-[23px] font-extrabold tracking-tight text-ink">Fivera</span>
+        </a>
+
+        <div class="fv-card">
+          <div class="fv-card-body p-6! text-center">
+            <span class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/12 text-[22px] text-primary">
+              <i class="ti ti-shield-lock"></i>
+            </span>
+            <h4 class="text-[19px] font-extrabold text-ink">Two-Step Verification</h4>
+            <p class="mt-1 text-[12.5px] text-subtle">Enter the 6-digit code from your authenticator app for <b class="text-ink">admin@fivera.dev</b>.</p>
+
+            <form class="mt-5 space-y-4" onsubmit="window.location.href='../../index.html'; return false;">
+              <div class="grid grid-cols-6 gap-2" id="otp-inputs">
+                <input type="text" inputmode="numeric" maxlength="1" value="4" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 1" />
+                <input type="text" inputmode="numeric" maxlength="1" value="8" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 2" />
+                <input type="text" inputmode="numeric" maxlength="1" value="2" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 3" />
+                <input type="text" inputmode="numeric" maxlength="1" value="9" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 4" />
+                <input type="text" inputmode="numeric" maxlength="1" value="1" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 5" />
+                <input type="text" inputmode="numeric" maxlength="1" value="6" class="fv-input h-12 text-center text-[18px] font-extrabold" aria-label="Digit 6" />
+              </div>
+              <button type="submit" class="fv-btn fv-btn-primary h-10 w-full"><i class="ti ti-check text-[16px]"></i> Verify &amp; Sign In</button>
+            </form>
+
+            <p class="mt-4 text-[12px] text-subtle">
+              Didn't receive a code? <button type="button" onclick="this.textContent='Code resent!';" class="font-bold text-primary hover:underline">Resend code</button>
+            </p>
+            <p class="mt-2 text-[12px] text-subtle">
+              <a href="sign-in.html" class="font-semibold text-ink hover:text-primary">← Back to Sign In</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var inputs = document.querySelectorAll("#otp-inputs input");
+        inputs.forEach(function (input, idx) {
+          input.addEventListener("input", function () {
+            if (input.value.length === 1 && idx < inputs.length - 1) inputs[idx + 1].focus();
+          });
+          input.addEventListener("keydown", function (e) {
+            if (e.key === "Backspace" && !input.value && idx > 0) inputs[idx - 1].focus();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
