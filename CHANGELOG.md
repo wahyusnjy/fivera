@@ -5,6 +5,29 @@ All notable changes to **Fivera — Admin Dashboard Template** will be documente
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-30
+
+### Added
+- **Multi-System Theme Engine** (`src/input.css`, `assets/js/app.js`):
+  - Full **shadcn/ui** theme (`shadcn Light` & `shadcn Dark`) using Zinc neutral palette, crisp borders, and high-contrast `--fv-on-primary` tokens.
+  - Full **Astryx** theme (`Astryx Light` & `Astryx Dark`) using `@astryxdesign/core` color & data-visualization tokens.
+  - 3-way **UI System** switcher (`Native CSS`, `shadcn/ui`, `Astryx`) in Theme Studio and `?preset=` / `?ui=` URL parameters.
+- **AI Suite (`apps/ai/`)**:
+  - `apps/ai/chat.html` — AI Assistant / Copilot with searchable model selector, session history, and starter prompt chips.
+  - `apps/ai/writer.html` — AI Content Writer with format/tone controls and copy output.
+  - `apps/ai/image-studio.html` — AI Image Studio prompt builder and render gallery.
+  - `apps/ai/prompts.html` — Prompt Library, token usage metrics, and latency table.
+- **Searchable Select & Multi-Select Combobox** (`[data-fv-select]` in `src/input.css`, `assets/js/app.js`, `pages/forms.html`).
+- **Expanded Authentication & System Pages**:
+  - `pages/auth/sign-in-split.html`, `pages/auth/two-factor.html` (2FA/OTP), `pages/auth/lock-screen.html`, plus quick demo role pills on `sign-in.html`.
+  - `pages/errors/404.html`, `pages/errors/500.html`, and `pages/maintenance.html`.
+- **Expanded Maps (`pages/maps.html`)**:
+  - Region focus controls on World Map (`All`, `Americas`, `Europe`, `Asia-Pacific`), Regional Revenue Choropleth, Fulfillment Hubs with shipping corridors, **Leaflet** interactive map (Street / Dark layers), and **Google Maps** store locator embed.
+
+### Fixed
+- **Dark/Light Mode Synchronization:** `syncModeColors()` now keeps topbar, sidebar, `--fv-on-primary` contrast, and Theme Studio header synced across Native CSS, shadcn/ui, and Astryx when toggling light/dark/system.
+- **Dynamic Active Sidebar (`syncActiveSidebar()`):** Automatically highlights the active route (`is-active`) and expands its parent menu groups (`is-expanded`) based on `window.location.pathname`.
+
 ## [1.0.0] - 2026-12-30
 
 ### Added

@@ -20,6 +20,7 @@ A responsive, multi-page admin dashboard template built with **HTML**, **Tailwin
 │   ├── finance.html                Finance dashboard
 │   └── projects.html               Projects dashboard
 ├── apps/
+│   ├── ai/                         chat · writer · image-studio · prompts
 │   ├── chat.html · tasks.html · email.html · support.html
 │   ├── file-manager.html · calendar.html · companies.html · todo.html
 │   ├── ecommerce/                  products · orders · sellers · customers · inventory · reports
@@ -48,15 +49,15 @@ A responsive, multi-page admin dashboard template built with **HTML**, **Tailwin
 └── package.json
 ```
 
-65 HTML pages in total. Every page shares the same shell (sidebar with active state, topbar dropdowns, footer, Theme Studio) and uses relative asset paths based on folder depth.
+69 HTML pages in total. Every page shares the same shell (sidebar with automatic active state, topbar dropdowns, footer, Theme Studio) and uses relative asset paths based on folder depth.
 
 ## What's included
 
 - **Sidebar** with collapsible groups, active states per page, support card, promo card and optional user info block. Collapses to a 75px icon rail on desktop and becomes an overlay drawer on mobile.
 - **Topbar** with quick search, Explore menu, Shortcuts grid, theme toggle, notifications dropdown, and profile menu.
 - **Dashboards:** eCommerce (root), Analytics, CRM, Finance, Projects — each with KPI cards, charts and tables.
-- **Workspace:** Store (products, orders, inventory, customers, sellers, reports), Chat, Tasks, Projects (grid/list/kanban/activity), Invoice (list/details/create), CRM (contacts/deals/leads/pipeline), Team (contacts/profile/roles), Finance (expenses/income/transactions), People (staff/departments/attendance/payroll), Email, Help Desk, Promotions (coupons/discounts), Utilities (file manager, calendar, companies, todo).
-- **Custom pages:** Pricing, FAQ (native `<details>` accordion), Timeline, Gallery, Maintenance, Error pages (`404`, `500`), Layout Options, Base UI showcase, Widgets, Charts, Forms, Tables (static / paginated / compact), Icons (all 177 bundled icons), Maps (Live World Map with region focus, Regional Revenue Choropleth, Fulfillment Hubs with shipping corridors), Authentication pages (`sign-in` with role quick-fill, `sign-in-split`, `sign-up`, `reset-password`, `two-factor` 2FA/OTP, `lock-screen`) and nested menu demos (Level Two / Level Three).
+- **Workspace:** Store (products, orders, inventory, customers, sellers, reports), AI Suite (AI Assistant, AI Writer, Image Studio, Prompt Library & Usage), Chat, Tasks, Projects (grid/list/kanban/activity), Invoice (list/details/create), CRM (contacts/deals/leads/pipeline), Team (contacts/profile/roles), Finance (expenses/income/transactions), People (staff/departments/attendance/payroll), Email, Help Desk, Promotions (coupons/discounts), Utilities (file manager, calendar, companies, todo).
+- **Custom pages:** Pricing, FAQ (native `<details>` accordion), Timeline, Gallery, Maintenance, Error pages (`404`, `500`), Layout Options, Base UI showcase, Widgets, Charts, Forms (including searchable select & multi-select combobox), Tables (static / paginated / compact), Icons (all 177 bundled icons), Maps (Live World Map with region focus, Regional Revenue Choropleth, Fulfillment Hubs with shipping corridors, Leaflet Street/Dark map, Google Maps store locator), Authentication pages (`sign-in` with role quick-fill, `sign-in-split`, `sign-up`, `reset-password`, `two-factor` 2FA/OTP, `lock-screen`) and nested menu demos (Level Two / Level Three).
 - **Theme Studio** (topbar palette icon):
   - **3 Full UI Systems:** `Native CSS` (Teal-Emerald + Warm Stone), `shadcn/ui` (Zinc Light & Dark), and `Astryx` (`@astryxdesign/core` Light & Dark tokens).
   - **12 Presets:** Classic, Mist, Aurora, Paper, Harbor, Breeze, Midnight, Sand, shadcn Light, shadcn Dark, Astryx Light, Astryx Dark — plus light / dark / system scheme, header & sidebar colors, sidebar size (Full / Compact / Drawer), fluid / boxed width, sidebar user info, and reset. Preferences persist across pages via `localStorage`.

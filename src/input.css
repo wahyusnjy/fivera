@@ -42,6 +42,7 @@
    Theme tokens
    --------------------------------------------------------------- */
 :root {
+  --fv-on-primary: #ffffff;
   --fv-canvas: #f5f5f4;
   --fv-surface: #ffffff;
   --fv-ink: #1c1917;
@@ -225,6 +226,7 @@ html[data-ui-style="shadcn"] {
 
 html[data-ui-style="shadcn"][data-theme="dark"] {
   --color-primary: #fafafa;
+  --fv-on-primary: #09090b;
   --color-secondary: #a1a1aa;
   --fv-canvas: #09090b;
   --fv-surface: #09090b;
@@ -271,13 +273,15 @@ html[data-ui-style="shadcn"] .fv-menu-link.is-active::before {
   display: none;
 }
 
-html[data-ui-style="shadcn"][data-theme="dark"] .fv-btn-primary {
+html[data-ui-style="shadcn"][data-theme="dark"] .fv-btn-primary,
+html[data-ui-style="shadcn"][data-theme="dark"] .bg-primary.text-white {
   background: #fafafa;
   color: #09090b;
 }
 
 html[data-ui-style="shadcn"][data-theme="dark"] .fv-btn-primary:hover {
   background: #e4e4e7;
+  color: #09090b;
 }
 
 html[data-ui-style="shadcn"] .sidebar-promo {
@@ -918,11 +922,11 @@ html[data-theme="dark"] .fv-card {
 
 .fv-btn-primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--fv-on-primary, #fff);
 }
 
 .fv-btn-primary:hover {
-  background: #1c5cb0;
+  background: color-mix(in srgb, var(--color-primary) 88%, #000);
 }
 
 .fv-btn-outline {
@@ -1104,7 +1108,7 @@ html[data-theme="dark"] .fv-card {
 
 .fv-page-btn.is-active {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--fv-on-primary, #fff);
 }
 
 .fv-page-btn:disabled {
@@ -1486,7 +1490,133 @@ select.fv-input {
   border-radius: 999px;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #7b70ef 0%, #236dc9 100%);
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+}
+
+html[data-ui-style="shadcn"][data-theme="dark"] .fv-avatar {
+  color: #09090b;
+  background: #fafafa;
+}
+
+html[data-ui-style="shadcn"] #customizer > header {
+  background-image: none !important;
+  background-color: #18181b !important;
+  border-bottom: 1px solid #27272a;
+}
+
+html[data-ui-style="astryx"] #customizer > header {
+  background-image: linear-gradient(135deg, #0064e0 0%, #004cbc 100%) !important;
+}
+
+html[data-ui-style="native"] #customizer > header {
+  background-image: linear-gradient(135deg, #0d9488 0%, #115e59 100%) !important;
+}
+
+/* ---------------------------------------------------------------
+   Searchable Select & Multi-Select Combobox
+   --------------------------------------------------------------- */
+.fv-combobox {
+  position: relative;
+}
+
+.fv-combobox-trigger {
+  display: flex;
+  min-height: 38px;
+  width: 100%;
+  cursor: pointer;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+  border-radius: 8px;
+  border: 1px solid var(--fv-line);
+  background: var(--fv-surface);
+  padding: 0.375rem 0.75rem;
+  font-size: 13px;
+  color: var(--fv-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fv-combobox.is-open .fv-combobox-trigger,
+.fv-combobox-trigger:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+.fv-combobox-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--fv-line);
+  background: var(--fv-surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.fv-combobox.is-open .fv-combobox-menu {
+  display: flex;
+}
+
+.fv-combobox-search {
+  border-bottom: 1px solid var(--fv-line);
+  background: var(--fv-soft);
+  padding: 0.5rem 0.75rem;
+}
+
+.fv-combobox-search input {
+  width: 100%;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--fv-ink);
+  outline: none;
+}
+
+.fv-combobox-list {
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 0.3rem;
+}
+
+.fv-combobox-option {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 6px;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--fv-ink);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.fv-combobox-option:hover {
+  background: var(--fv-soft);
+}
+
+.fv-combobox-option.is-selected {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.fv-combobox-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  padding: 0.15rem 0.45rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .fv-icon-circle {

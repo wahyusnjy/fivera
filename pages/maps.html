@@ -8,6 +8,7 @@
     <meta name="author" content="Fivera Studio" />
     <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
     <link rel="stylesheet" href="../assets/vendor/jsvectormap.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="../assets/css/icons.css" />
     <link rel="stylesheet" href="../assets/css/app.css" />
   </head>
@@ -93,6 +94,22 @@
         
       </a>
     </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-sparkles menu-icon"></i>
+          <span class="menu-text flex-1">AI Suite</span>
+          <span class="menu-badge fv-badge bg-primary/15 text-primary">AI</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../apps/ai/chat.html" class="fv-menu-link"><span class="menu-text">AI Assistant</span></a></li>
+            <li><a href="../apps/ai/writer.html" class="fv-menu-link"><span class="menu-text">AI Writer</span></a></li>
+            <li><a href="../apps/ai/image-studio.html" class="fv-menu-link"><span class="menu-text">Image Studio</span></a></li>
+            <li><a href="../apps/ai/prompts.html" class="fv-menu-link"><span class="menu-text">Prompts &amp; Usage</span></a></li>
+          </ul>
+        </div>
+      </li>
               <li>
       <a href="../apps/tasks.html" class="fv-menu-link">
         <i class="ti ti-checklist menu-icon"></i>
@@ -651,6 +668,101 @@
       </div>
     </div>
   </div>
+
+  <!-- Leaflet & Google Maps -->
+  <div class="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
+    <div class="fv-col-stack xl:col-span-6">
+      <div class="fv-card">
+        <div class="fv-card-header">
+          <h4 class="fv-card-title">Leaflet Interactive Map <span class="text-[12.5px] font-medium text-subtle">(OpenStreetMap / Carto)</span></h4>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-leaflet-layer="street" class="fv-btn fv-btn-primary h-7 px-2.5 text-[11.5px]">Street</button>
+            <button type="button" data-leaflet-layer="dark" class="fv-btn fv-btn-outline h-7 px-2.5 text-[11.5px]">Dark</button>
+          </div>
+        </div>
+        <div class="fv-card-body">
+          <div id="leaflet-map" class="flex w-full items-center justify-center rounded-lg border border-line bg-soft text-[12.5px] text-subtle" style="height: 380px">
+            Loading Leaflet map...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fv-col-stack xl:col-span-6">
+      <div class="fv-card">
+        <div class="fv-card-header">
+          <h4 class="fv-card-title">Google Maps <span class="text-[12.5px] font-medium text-subtle">(Store locator)</span></h4>
+          <div class="w-48">
+            <select id="gmap-branch-select" class="fv-input h-8 text-[12px]">
+              <option value="https://maps.google.com/maps?q=Jakarta%2C%20Indonesia&t=&z=12&ie=UTF8&iwloc=&output=embed">Jakarta HQ (Indonesia)</option>
+              <option value="https://maps.google.com/maps?q=Singapore&t=&z=12&ie=UTF8&iwloc=&output=embed">Singapore Hub</option>
+              <option value="https://maps.google.com/maps?q=Tokyo%2C%20Japan&t=&z=12&ie=UTF8&iwloc=&output=embed">Tokyo Store</option>
+              <option value="https://maps.google.com/maps?q=London%2C%20UK&t=&z=12&ie=UTF8&iwloc=&output=embed">London Office</option>
+            </select>
+          </div>
+        </div>
+        <div class="fv-card-body">
+          <iframe
+            id="gmap-iframe"
+            title="Google Maps Store Locator"
+            src="https://maps.google.com/maps?q=Jakarta%2C%20Indonesia&t=&z=12&ie=UTF8&iwloc=&output=embed"
+            class="w-full rounded-lg border border-line bg-soft"
+            style="height: 380px"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      var gSelect = document.getElementById("gmap-branch-select");
+      var gFrame = document.getElementById("gmap-iframe");
+      if (gSelect && gFrame) {
+        gSelect.addEventListener("change", function () {
+          gFrame.src = gSelect.value;
+        });
+      }
+
+      var mapEl = document.getElementById("leaflet-map");
+      if (!mapEl) return;
+      if (!window.L) {
+        mapEl.innerHTML = '<div class="p-6 text-center"><i class="ti ti-map-off text-[28px] text-subtle"></i><p class="mt-2 font-semibold text-ink">Leaflet tiles require internet access</p><p class="mt-1 text-[12px] text-subtle">Vector maps above remain 100% functional offline.</p></div>';
+        return;
+      }
+      mapEl.innerHTML = "";
+      var lMap = L.map("leaflet-map").setView([-6.2088, 106.8456], 11);
+      var streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap",
+      }).addTo(lMap);
+      var darkLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; CARTO",
+      });
+      L.marker([-6.2088, 106.8456]).addTo(lMap).bindPopup("<b>Fivera Jakarta HQ</b><br>Central Fulfillment").openPopup();
+      L.marker([-6.1751, 106.865]).addTo(lMap).bindPopup("<b>East Warehouse</b><br>Active");
+
+      document.querySelectorAll("[data-leaflet-layer]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-leaflet-layer");
+          document.querySelectorAll("[data-leaflet-layer]").forEach(function (b) {
+            b.classList.remove("fv-btn-primary");
+            b.classList.add("fv-btn-outline");
+          });
+          btn.classList.remove("fv-btn-outline");
+          btn.classList.add("fv-btn-primary");
+          if (mode === "dark") {
+            lMap.removeLayer(streetLayer);
+            darkLayer.addTo(lMap);
+          } else {
+            lMap.removeLayer(darkLayer);
+            streetLayer.addTo(lMap);
+          }
+        });
+      });
+    })();
+  </script>
           </div>
         </div>
 

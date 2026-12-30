@@ -92,6 +92,22 @@
         
       </a>
     </li>
+              <li class="fv-menu-group">
+        <button type="button" class="fv-menu-link" data-menu-toggle aria-expanded="false">
+          <i class="ti ti-sparkles menu-icon"></i>
+          <span class="menu-text flex-1">AI Suite</span>
+          <span class="menu-badge fv-badge bg-primary/15 text-primary">AI</span>
+          <i class="ti ti-chevron-down menu-arrow"></i>
+        </button>
+        <div class="fv-submenu-wrap">
+          <ul class="fv-submenu space-y-0.5 py-0.5">
+            <li><a href="../apps/ai/chat.html" class="fv-menu-link"><span class="menu-text">AI Assistant</span></a></li>
+            <li><a href="../apps/ai/writer.html" class="fv-menu-link"><span class="menu-text">AI Writer</span></a></li>
+            <li><a href="../apps/ai/image-studio.html" class="fv-menu-link"><span class="menu-text">Image Studio</span></a></li>
+            <li><a href="../apps/ai/prompts.html" class="fv-menu-link"><span class="menu-text">Prompts &amp; Usage</span></a></li>
+          </ul>
+        </div>
+      </li>
               <li>
       <a href="../apps/tasks.html" class="fv-menu-link">
         <i class="ti ti-checklist menu-icon"></i>
@@ -579,6 +595,49 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div><label class="fv-label">Select</label><select class="fv-input"><option>United States</option><option>United Kingdom</option><option>Germany</option><option>Indonesia</option></select></div>
           <div><label class="fv-label">Role</label><select class="fv-input"><option>Admin</option><option>Manager</option><option>Editor</option><option>Viewer</option></select></div>
+        </div>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label class="fv-label">Searchable Select (Country)</label>
+            <div class="fv-combobox" data-fv-select data-placeholder="Search country...">
+              <button type="button" class="fv-combobox-trigger" data-select-trigger>
+                <span class="flex flex-1 flex-wrap items-center gap-1 text-left" data-select-label></span>
+                <i class="ti ti-chevron-down text-[14px] text-subtle"></i>
+              </button>
+              <div class="fv-combobox-menu">
+                <div class="fv-combobox-search"><input type="text" placeholder="Type to filter..." data-select-search /></div>
+                <div class="fv-combobox-list">
+                  <button type="button" class="fv-combobox-option is-selected" data-select-option data-value="id"><span>Indonesia</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="sg"><span>Singapore</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="us"><span>United States</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="gb"><span>United Kingdom</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="jp"><span>Japan</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="de"><span>Germany</span><i class="ti ti-check text-[14px]"></i></button>
+                  <p class="hidden px-3 py-2 text-center text-[12px] text-subtle" data-select-empty>No results found</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="fv-label">Multi-Select Searchable (Tags)</label>
+            <div class="fv-combobox" data-fv-select data-multiple data-placeholder="Pick skills...">
+              <button type="button" class="fv-combobox-trigger" data-select-trigger>
+                <span class="flex flex-1 flex-wrap items-center gap-1 text-left" data-select-label></span>
+                <i class="ti ti-chevron-down text-[14px] text-subtle"></i>
+              </button>
+              <div class="fv-combobox-menu">
+                <div class="fv-combobox-search"><input type="text" placeholder="Search skills..." data-select-search /></div>
+                <div class="fv-combobox-list">
+                  <button type="button" class="fv-combobox-option is-selected" data-select-option data-value="tailwind"><span>Tailwind CSS</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option is-selected" data-select-option data-value="shadcn"><span>shadcn/ui</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="astryx"><span>Astryx</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="typescript"><span>TypeScript</span><i class="ti ti-check text-[14px]"></i></button>
+                  <button type="button" class="fv-combobox-option" data-select-option data-value="rust"><span>Rust / Axum</span><i class="ti ti-check text-[14px]"></i></button>
+                  <p class="hidden px-3 py-2 text-center text-[12px] text-subtle" data-select-empty>No results found</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <div><label class="fv-label">Message</label><textarea class="fv-input" placeholder="Write a short message..."></textarea></div>
         <div class="flex flex-wrap items-center gap-5">

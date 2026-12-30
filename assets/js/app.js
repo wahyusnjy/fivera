@@ -963,10 +963,26 @@
     closeSidebar();
   });
 
+  function syncModeColors() {
+    var dark = resolvedTheme() === "dark";
+    if (config.uiStyle === "shadcn" || config.uiStyle === "astryx") {
+      config.sidenavColor = dark ? "dark" : "light";
+      config.topbarColor = dark ? "dark" : "light";
+    } else {
+      if (config.topbarColor !== "gradient") {
+        config.topbarColor = dark ? "dark" : "light";
+      }
+      if (dark && (config.sidenavColor === "light" || config.sidenavColor === "gray")) {
+        config.sidenavColor = "dark";
+      }
+    }
+  }
+
   var themeToggle = document.getElementById("theme-toggle");
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       config.theme = resolvedTheme() === "dark" ? "light" : "dark";
+      syncModeColors();
       applyConfig();
       saveConfig();
       syncCustomizer();
@@ -976,6 +992,7 @@
 
   mq.addEventListener("change", function () {
     if (config.theme === "system") {
+      syncModeColors();
       applyConfig();
       syncCustomizer();
       refreshCharts();
@@ -1017,6 +1034,7 @@
       refreshCharts();
     } else if (target.matches("input[data-color-scheme]")) {
       config.theme = target.value;
+      syncModeColors();
       applyConfig();
       refreshCharts();
     } else if (target.matches("input[data-topbar-color]")) {
@@ -1168,13 +1186,162 @@
   });
   if (overridden) saveConfig();
 
+  function syncActiveSidebar() {
+    if (!sidenav) return;
+    function normPath(p) {
+      return p.replace(/\/$/, "/index.html");
+    }
+    var currentPath = normPath(window.location.pathname);
+    var links = sidenav.querySelectorAll("a.fv-menu-link[href]");
+    var matchedLink = null;
+
+    links.forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (!href || href === "#" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+      try {
+        var linkPath = normPath(new URL(href, window.location.href).pathname);
+        if (linkPath === currentPath) matchedLink = link;
+      } catch (e) {
+        /* ignore invalid URL */
+      }
+    });
+
+    if (!matchedLink) return;
+
+    sidenav.querySelectorAll(".fv-menu-link.is-active").forEach(function (el) {
+      el.classList.remove("is-active");
+    });
+    sidenav.querySelectorAll(".fv-menu-group.is-expanded").forEach(function (grp) {
+      grp.classList.remove("is-expanded");
+      var btn = grp.querySelector(":scope > [data-menu-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+
+    matchedLink.classList.add("is-active");
+    var parentGroup = matchedLink.closest(".fv-menu-group");
+    while (parentGroup) {
+      parentGroup.classList.add("is-expanded");
+      var toggleBtn = parentGroup.querySelector(":scope > [data-menu-toggle]");
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+      parentGroup = parentGroup.parentElement ? parentGroup.parentElement.closest(".fv-menu-group") : null;
+    }
+  }
+
+  syncActiveSidebar();
   applyConfig();
   syncCustomizer();
   if (params.get("customizer") === "open") openCustomizer();
   updateClock();
   setInterval(updateClock, 1000);
+  /* ---------------------------------------------------------------
+     Searchable Select & Multi-Select Combobox
+     --------------------------------------------------------------- */
+  function initSearchableSelects() {
+    document.querySelectorAll("[data-fv-select]").forEach(function (wrap) {
+      if (wrap.dataset.bound) return;
+      wrap.dataset.bound = "1";
+
+      var isMulti = wrap.hasAttribute("data-multiple");
+      var placeholder = wrap.getAttribute("data-placeholder") || "Select an option...";
+      var trigger = wrap.querySelector("[data-select-trigger]");
+      var labelEl = wrap.querySelector("[data-select-label]");
+      var searchInput = wrap.querySelector("[data-select-search]");
+      var options = Array.prototype.slice.call(wrap.querySelectorAll("[data-select-option]"));
+      var emptyEl = wrap.querySelector("[data-select-empty]");
+
+      function syncDisplay() {
+        var selected = options.filter(function (o) {
+          return o.classList.contains("is-selected");
+        });
+        if (!selected.length) {
+          labelEl.innerHTML = '<span class="text-subtle">' + placeholder + "</span>";
+          return;
+        }
+        if (!isMulti) {
+          labelEl.textContent = selected[0].getAttribute("data-label") || selected[0].textContent.trim();
+          return;
+        }
+        labelEl.innerHTML = "";
+        selected.forEach(function (o) {
+          var chip = document.createElement("span");
+          chip.className = "fv-combobox-chip";
+          chip.textContent = o.getAttribute("data-label") || o.textContent.trim();
+          var x = document.createElement("button");
+          x.type = "button";
+          x.className = "ml-0.5 hover:opacity-75";
+          x.innerHTML = "&times;";
+          x.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            o.classList.remove("is-selected");
+            syncDisplay();
+          });
+          chip.appendChild(x);
+          labelEl.appendChild(chip);
+        });
+      }
+
+      if (trigger) {
+        trigger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var willOpen = !wrap.classList.contains("is-open");
+          document.querySelectorAll("[data-fv-select].is-open").forEach(function (other) {
+            if (other !== wrap) other.classList.remove("is-open");
+          });
+          wrap.classList.toggle("is-open", willOpen);
+          if (willOpen && searchInput) {
+            searchInput.value = "";
+            options.forEach(function (o) { o.classList.remove("hidden"); });
+            if (emptyEl) emptyEl.classList.add("hidden");
+            setTimeout(function () { searchInput.focus(); }, 20);
+          }
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          var q = searchInput.value.trim().toLowerCase();
+          var visible = 0;
+          options.forEach(function (o) {
+            var txt = (o.getAttribute("data-label") || o.textContent).toLowerCase();
+            var match = txt.indexOf(q) !== -1;
+            o.classList.toggle("hidden", !match);
+            if (match) visible++;
+          });
+          if (emptyEl) emptyEl.classList.toggle("hidden", visible > 0);
+        });
+        searchInput.addEventListener("click", function (e) { e.stopPropagation(); });
+      }
+
+      options.forEach(function (opt) {
+        opt.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (isMulti) {
+            opt.classList.toggle("is-selected");
+          } else {
+            options.forEach(function (o) { o.classList.remove("is-selected"); });
+            opt.classList.add("is-selected");
+            wrap.classList.remove("is-open");
+          }
+          syncDisplay();
+          wrap.dispatchEvent(new CustomEvent("fv:change", {
+            detail: { value: opt.getAttribute("data-value") || opt.textContent.trim() },
+          }));
+        });
+      });
+
+      syncDisplay();
+    });
+
+    document.addEventListener("click", function () {
+      document.querySelectorAll("[data-fv-select].is-open").forEach(function (w) {
+        w.classList.remove("is-open");
+      });
+    });
+  }
+
   initCharts();
   initTables();
+  initSearchableSelects();
 
   document.querySelectorAll("[data-count]").forEach(function (el) {
     var target = parseFloat(el.dataset.count || "0");
