@@ -5,6 +5,7 @@
   var STORAGE_KEY = "fivera-config";
 
   var DEFAULT_CONFIG = {
+    uiStyle: "native",
     theme: "light",
     sidenavColor: "dark",
     topbarColor: "light",
@@ -14,14 +15,18 @@
   };
 
   var PRESETS = {
-    default: { theme: "light", sidenavColor: "dark", topbarColor: "light" },
-    minimal: { theme: "light", sidenavColor: "gray", topbarColor: "gray" },
-    modern: { theme: "light", sidenavColor: "gradient", topbarColor: "light" },
-    material: { theme: "light", sidenavColor: "light", topbarColor: "light" },
-    saas: { theme: "light", sidenavColor: "navy", topbarColor: "light" },
-    flat: { theme: "light", sidenavColor: "gray", topbarColor: "light" },
-    galaxy: { theme: "dark", sidenavColor: "dark", topbarColor: "dark" },
-    luxe: { theme: "light", sidenavColor: "light", topbarColor: "dark" },
+    default: { uiStyle: "native", theme: "light", sidenavColor: "dark", topbarColor: "light" },
+    minimal: { uiStyle: "native", theme: "light", sidenavColor: "gray", topbarColor: "gray" },
+    modern: { uiStyle: "native", theme: "light", sidenavColor: "gradient", topbarColor: "light" },
+    material: { uiStyle: "native", theme: "light", sidenavColor: "light", topbarColor: "light" },
+    saas: { uiStyle: "native", theme: "light", sidenavColor: "navy", topbarColor: "light" },
+    flat: { uiStyle: "native", theme: "light", sidenavColor: "gray", topbarColor: "light" },
+    galaxy: { uiStyle: "native", theme: "dark", sidenavColor: "dark", topbarColor: "dark" },
+    luxe: { uiStyle: "native", theme: "light", sidenavColor: "light", topbarColor: "dark" },
+    shadcn: { uiStyle: "shadcn", theme: "light", sidenavColor: "light", topbarColor: "light" },
+    "shadcn-dark": { uiStyle: "shadcn", theme: "dark", sidenavColor: "dark", topbarColor: "dark" },
+    astryx: { uiStyle: "astryx", theme: "light", sidenavColor: "light", topbarColor: "light" },
+    "astryx-dark": { uiStyle: "astryx", theme: "dark", sidenavColor: "dark", topbarColor: "dark" },
   };
 
   var mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -61,6 +66,7 @@
      Theme + customizer state
      --------------------------------------------------------------- */
   function applyConfig() {
+    html.setAttribute("data-ui-style", config.uiStyle || "native");
     html.setAttribute("data-theme", resolvedTheme());
     html.setAttribute("data-sidenav-color", config.sidenavColor);
     html.setAttribute("data-topbar-color", config.topbarColor);
@@ -92,6 +98,9 @@
   }
 
   function syncCustomizer() {
+    document.querySelectorAll("input[data-ui-style]").forEach(function (el) {
+      el.checked = el.value === (config.uiStyle || "native");
+    });
     document.querySelectorAll("input[data-color-scheme]").forEach(function (el) {
       el.checked = el.value === config.theme;
     });
@@ -114,6 +123,7 @@
       var preset = PRESETS[btn.dataset.preset];
       var active =
         !!preset &&
+        (preset.uiStyle || "native") === (config.uiStyle || "native") &&
         preset.theme === config.theme &&
         preset.sidenavColor === config.sidenavColor &&
         preset.topbarColor === config.topbarColor;
@@ -994,7 +1004,18 @@
 
   customizer.addEventListener("change", function (e) {
     var target = e.target;
-    if (target.matches("input[data-color-scheme]")) {
+    if (target.matches("input[data-ui-style]")) {
+      config.uiStyle = target.value;
+      if (config.uiStyle === "shadcn" || config.uiStyle === "astryx") {
+        config.sidenavColor = resolvedTheme() === "dark" ? "dark" : "light";
+        config.topbarColor = resolvedTheme() === "dark" ? "dark" : "light";
+      } else {
+        config.sidenavColor = "dark";
+        config.topbarColor = resolvedTheme() === "dark" ? "dark" : "light";
+      }
+      applyConfig();
+      refreshCharts();
+    } else if (target.matches("input[data-color-scheme]")) {
       config.theme = target.value;
       applyConfig();
       refreshCharts();
@@ -1025,6 +1046,7 @@
     btn.addEventListener("click", function () {
       var preset = PRESETS[btn.dataset.preset];
       if (!preset) return;
+      config.uiStyle = preset.uiStyle || "native";
       config.theme = preset.theme;
       config.sidenavColor = preset.sidenavColor;
       config.topbarColor = preset.topbarColor;
@@ -1113,7 +1135,17 @@
      Boot
      --------------------------------------------------------------- */
   var params = new URLSearchParams(window.location.search);
+  if (params.has("preset") && PRESETS[params.get("preset")]) {
+    var pCfg = PRESETS[params.get("preset")];
+    config.uiStyle = pCfg.uiStyle || "native";
+    config.theme = pCfg.theme;
+    config.sidenavColor = pCfg.sidenavColor;
+    config.topbarColor = pCfg.topbarColor;
+    saveConfig();
+  }
   var queryMap = {
+    ui: "uiStyle",
+    "ui-style": "uiStyle",
     theme: "theme",
     sidenav: "sidenavColor",
     "sidenav-color": "sidenavColor",

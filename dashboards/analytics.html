@@ -342,10 +342,10 @@
           <div class="sidebar-extra mt-5 space-y-3">
             <div class="sidebar-support">
               <p class="text-[12px] font-bold text-nav-active">Need a hand?</p>
-              <a href="mailto:help@fivera.dev" class="mt-1.5 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
-                <i class="ti ti-mail text-[14px]"></i> help@fivera.dev
+              <a href="mailto:programmergegana@gmail.com" class="mt-1.5 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
+                <i class="ti ti-mail text-[14px]"></i> programmergegana@gmail.com
               </a>
-              <a href="tel:+1234567890" class="mt-1 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
+              <a href="tel:+123456789" class="mt-1 flex items-center gap-2 text-[11.5px] text-nav transition-colors hover:text-nav-hover">
                 <i class="ti ti-headset text-[14px]"></i> +1 (234) 567-890
               </a>
             </div>
@@ -684,6 +684,25 @@
         </header>
 
         <div class="fv-scroll flex-1 space-y-6 overflow-y-auto px-5 py-5">
+          <!-- UI Design System -->
+          <section>
+            <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">UI System</h6>
+            <div class="grid grid-cols-3 gap-2">
+              <label>
+                <input type="radio" name="ui-style" value="native" class="peer sr-only" data-ui-style />
+                <span class="fv-radio-tile text-[12px]"><i class="ti ti-brand-tailwind text-[17px]"></i> Native</span>
+              </label>
+              <label>
+                <input type="radio" name="ui-style" value="shadcn" class="peer sr-only" data-ui-style />
+                <span class="fv-radio-tile text-[12px]"><i class="ti ti-components text-[17px]"></i> shadcn</span>
+              </label>
+              <label>
+                <input type="radio" name="ui-style" value="astryx" class="peer sr-only" data-ui-style />
+                <span class="fv-radio-tile text-[12px]"><i class="ti ti-sparkles text-[17px]"></i> Astryx</span>
+              </label>
+            </div>
+          </section>
+
           <!-- Theme Presets -->
           <section>
             <h6 class="mb-2.5 text-[12.5px] font-extrabold text-ink">Theme Presets</h6>
@@ -743,6 +762,34 @@
                   <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
                 </span>
                 <span class="fv-preset-name">Sand</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="shadcn" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #fafafa; --pt-side: #fafafa; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #e4e4e7; --pt-accent: #18181b; --pt-accent2: #71717a">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">shadcn Light</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="shadcn-dark" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #09090b; --pt-side: #09090b; --pt-top: #09090b; --pt-card: #09090b; --pt-line: #27272a; --pt-accent: #fafafa; --pt-accent2: #a1a1aa">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">shadcn Dark</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="astryx" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #f1f4f7; --pt-side: #ffffff; --pt-top: #ffffff; --pt-card: #ffffff; --pt-line: #ccd3db; --pt-accent: #0064e0; --pt-accent2: #6b1efd">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Astryx Light</span>
+              </button>
+              <button type="button" class="fv-preset" data-preset="astryx-dark" aria-pressed="false">
+                <span class="fv-preset-thumb" style="--pt-canvas: #111112; --pt-side: #18181b; --pt-top: #1f1f22; --pt-card: #1f1f22; --pt-line: #333338; --pt-accent: #0171e3; --pt-accent2: #9081ff">
+                  <span class="pt-side"></span><span class="pt-top"></span>
+                  <span class="pt-card pt-card-1"></span><span class="pt-card pt-card-2"></span><span class="pt-card pt-card-3"></span>
+                </span>
+                <span class="fv-preset-name">Astryx Dark</span>
               </button>
             </div>
           </section>

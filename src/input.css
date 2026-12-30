@@ -178,6 +178,221 @@ html[data-theme="dark"][data-sidenav-color="gray"] {
   --fv-sidenav-brand: #ffffff;
 }
 
+/* ---------------------------------------------------------------
+   shadcn/ui theme (Zinc / Neutral design system)
+   --------------------------------------------------------------- */
+html[data-ui-style="shadcn"] {
+  --color-primary: #18181b;
+  --color-secondary: #52525b;
+  --color-success: #16a34a;
+  --color-info: #0284c7;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  --fv-canvas: #fafafa;
+  --fv-surface: #ffffff;
+  --fv-ink: #09090b;
+  --fv-subtle: #71717a;
+  --fv-line: #e4e4e7;
+  --fv-soft: #f4f4f5;
+
+  --fv-sidenav-bg: #fafafa;
+  --fv-sidenav-border: #e4e4e7;
+  --fv-sidenav-item: #52525b;
+  --fv-sidenav-hover: #09090b;
+  --fv-sidenav-hover-bg: #f4f4f5;
+  --fv-sidenav-active: #09090b;
+  --fv-sidenav-active-bg: #f4f4f5;
+  --fv-sidenav-brand: #09090b;
+
+  --fv-topbar-bg: rgba(255, 255, 255, 0.95);
+  --fv-topbar-item: #52525b;
+  --fv-topbar-hover: #09090b;
+  --fv-topbar-search-bg: #f4f4f5;
+
+  --fv-chart-primary: #18181b;
+  --fv-chart-secondary: #71717a;
+  --fv-chart-teal: #10b981;
+  --fv-chart-gold: #f59e0b;
+  --fv-chart-gray: #e4e4e7;
+  --fv-chart-grid: #f4f4f5;
+  --fv-chart-muted: #71717a;
+  --fv-chart-ink: #09090b;
+  --fv-map-region: #e4e4e7;
+  --fv-map-stroke: #d4d4d8;
+}
+
+html[data-ui-style="shadcn"][data-theme="dark"] {
+  --color-primary: #fafafa;
+  --color-secondary: #a1a1aa;
+  --fv-canvas: #09090b;
+  --fv-surface: #09090b;
+  --fv-ink: #fafafa;
+  --fv-subtle: #a1a1aa;
+  --fv-line: #27272a;
+  --fv-soft: #18181b;
+
+  --fv-sidenav-bg: #09090b;
+  --fv-sidenav-border: #27272a;
+  --fv-sidenav-item: #a1a1aa;
+  --fv-sidenav-hover: #fafafa;
+  --fv-sidenav-hover-bg: #18181b;
+  --fv-sidenav-active: #fafafa;
+  --fv-sidenav-active-bg: #27272a;
+  --fv-sidenav-brand: #fafafa;
+
+  --fv-topbar-bg: rgba(9, 9, 11, 0.95);
+  --fv-topbar-item: #a1a1aa;
+  --fv-topbar-hover: #fafafa;
+  --fv-topbar-search-bg: #18181b;
+
+  --fv-chart-primary: #fafafa;
+  --fv-chart-secondary: #a1a1aa;
+  --fv-chart-teal: #34d399;
+  --fv-chart-gold: #fbbf24;
+  --fv-chart-gray: #27272a;
+  --fv-chart-grid: #27272a;
+  --fv-chart-muted: #a1a1aa;
+  --fv-chart-ink: #fafafa;
+  --fv-map-region: #27272a;
+  --fv-map-stroke: #3f3f46;
+}
+
+html[data-ui-style="shadcn"] .fv-card {
+  border-radius: 8px;
+}
+
+html[data-ui-style="shadcn"] .fv-menu-link {
+  border-radius: 6px;
+}
+
+html[data-ui-style="shadcn"] .fv-menu-link.is-active::before {
+  display: none;
+}
+
+html[data-ui-style="shadcn"][data-theme="dark"] .fv-btn-primary {
+  background: #fafafa;
+  color: #09090b;
+}
+
+html[data-ui-style="shadcn"][data-theme="dark"] .fv-btn-primary:hover {
+  background: #e4e4e7;
+}
+
+html[data-ui-style="shadcn"] .sidebar-promo {
+  background: #18181b;
+  border: 1px solid #27272a;
+}
+
+html[data-ui-style="shadcn"] .fv-page-btn.is-active {
+  background: var(--color-primary);
+  color: var(--fv-surface);
+}
+
+/* ---------------------------------------------------------------
+   Astryx theme (@astryxdesign/core token system)
+   --------------------------------------------------------------- */
+html[data-ui-style="astryx"] {
+  --color-primary: #0064e0;
+  --color-secondary: #6b1efd;
+  --color-success: #0d8626;
+  --color-info: #0171a4;
+  --color-warning: #eb6e00;
+  --color-danger: #e3193b;
+  --shadow-card: 0 1px 3px rgba(5, 54, 89, 0.08);
+
+  --fv-canvas: #f1f4f7;
+  --fv-surface: #ffffff;
+  --fv-ink: #0a1317;
+  --fv-subtle: #445564;
+  --fv-line: rgba(5, 54, 89, 0.12);
+  --fv-soft: rgba(5, 54, 89, 0.05);
+
+  --fv-sidenav-bg: #ffffff;
+  --fv-sidenav-border: rgba(5, 54, 89, 0.12);
+  --fv-sidenav-item: #445564;
+  --fv-sidenav-hover: #0064e0;
+  --fv-sidenav-hover-bg: rgba(0, 130, 251, 0.08);
+  --fv-sidenav-active: #0064e0;
+  --fv-sidenav-active-bg: rgba(0, 130, 251, 0.14);
+  --fv-sidenav-brand: #0a1317;
+
+  --fv-topbar-bg: rgba(255, 255, 255, 0.94);
+  --fv-topbar-item: #445564;
+  --fv-topbar-hover: #0064e0;
+  --fv-topbar-search-bg: #f1f4f7;
+
+  --fv-chart-primary: #0171e3;
+  --fv-chart-secondary: #6b1efd;
+  --fv-chart-teal: #0b991f;
+  --fv-chart-gold: #eb6e00;
+  --fv-chart-gray: #ccd3db;
+  --fv-chart-grid: rgba(5, 54, 89, 0.09);
+  --fv-chart-muted: #5d6c7b;
+  --fv-chart-ink: #0a1317;
+  --fv-map-region: #ccd3db;
+  --fv-map-stroke: #afb9c4;
+}
+
+html[data-ui-style="astryx"][data-theme="dark"] {
+  --color-primary: #0171e3;
+  --color-secondary: #9081ff;
+  --color-success: #24bb5e;
+  --color-info: #2694fe;
+  --color-warning: #fd9537;
+  --color-danger: #f5394f;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  --fv-canvas: #111112;
+  --fv-surface: #1f1f22;
+  --fv-ink: #dfe2e5;
+  --fv-subtle: #b0b5bb;
+  --fv-line: rgba(223, 226, 229, 0.14);
+  --fv-soft: rgba(255, 255, 255, 0.06);
+
+  --fv-sidenav-bg: #18181b;
+  --fv-sidenav-border: rgba(223, 226, 229, 0.12);
+  --fv-sidenav-item: #b0b5bb;
+  --fv-sidenav-hover: #3e9efb;
+  --fv-sidenav-hover-bg: rgba(1, 113, 227, 0.12);
+  --fv-sidenav-active: #ffffff;
+  --fv-sidenav-active-bg: rgba(1, 113, 227, 0.22);
+  --fv-sidenav-brand: #dfe2e5;
+
+  --fv-topbar-bg: rgba(31, 31, 34, 0.94);
+  --fv-topbar-item: #b0b5bb;
+  --fv-topbar-hover: #3e9efb;
+  --fv-topbar-search-bg: #111112;
+
+  --fv-chart-primary: #0171e3;
+  --fv-chart-secondary: #9081ff;
+  --fv-chart-teal: #24bb5e;
+  --fv-chart-gold: #fd9537;
+  --fv-chart-gray: #333338;
+  --fv-chart-grid: rgba(223, 226, 229, 0.12);
+  --fv-chart-muted: #8c939b;
+  --fv-chart-ink: #dfe2e5;
+  --fv-map-region: #333338;
+  --fv-map-stroke: #5d6c7b;
+}
+
+html[data-ui-style="astryx"] .fv-card {
+  border-radius: 12px;
+}
+
+html[data-ui-style="astryx"] .fv-menu-link {
+  border-radius: 8px;
+}
+
+html[data-ui-style="astryx"] .fv-menu-link.is-active::before {
+  background: var(--color-primary);
+}
+
+html[data-ui-style="astryx"] .sidebar-promo {
+  background: linear-gradient(135deg, #0064e0 0%, #004cbc 100%);
+}
+
 @media (min-width: 1024px) {
   html[data-sidenav-size="compact"] .app-sidenav .sidebar-user,
   html[data-sidenav-size="compact"] .app-sidenav .menu-badge,
